@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ねこ税務署 お小遣い帳の査察 | 情報I 第6章 記述統計</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;800&family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./lego-base.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <!-- 和モダン国税査察トップ帯 -->
+    <div class="tax-ribbon" aria-hidden="true">NATIONAL CAT TAX AGENCY // INFO-I CHAPTER 6 AUDIT LAB</div>
+
+    <!-- 固定ヘッダー -->
+    <header class="top-header">
+        <div class="top-header-inner">
+            <div class="brand-wrap">
+                <span class="brand-badge">6章・記述統計</span>
+                <h1 class="brand-title">🕵️ ねこ税務署 お小遣い帳の査察</h1>
+            </div>
+            <div class="header-controls">
+                <button type="button" id="btn-tora" class="ctrl-btn btn-guide">📘 虎の巻</button>
+                <button type="button" id="btn-bgm" class="ctrl-btn" aria-pressed="false">🎵 BGM: OFF</button>
+                <button type="button" id="btn-se" class="ctrl-btn is-on" aria-pressed="true">🔊 SE: ON</button>
+                <button type="button" id="btn-home" class="ctrl-btn">🏠 表紙</button>
+            </div>
+        </div>
+        <nav class="audit-stepper" id="audit-stepper" aria-label="査察進捗">
+            <button type="button" class="step-pill active" data-step="audit1">🔍 ①ソート＆絶対参照</button>
+            <button type="button" class="step-pill" data-step="audit2" disabled>📊 ②代表値＆ヒスト</button>
+            <button type="button" class="step-pill" data-step="audit3" disabled>📦 ③箱ひげ図＆対応</button>
+            <button type="button" class="step-pill" data-step="audit4" disabled>📐 ④分散＆標準偏差</button>
+            <button type="button" class="step-pill" data-step="audit5" disabled>🎓 ⑤昇進試験8問</button>
+        </nav>
+    </header>
+
+    <main class="app-main">
+        <!-- ========== 表紙（タイトル画面） ========== -->
+        <section id="screen-title" class="screen active">
+            <div class="ledger-card">
+                <div class="hero-banner-wrap">
+                    <img src="./hero_tax.jpg" alt="ねこ税務署 お小遣い帳の査察">
+                    <span class="hero-overlay-tag">🏛️ 国税査察ファイル：ソート・代表値・箱ひげ図・標準偏差</span>
+                </div>
+
+                <div class="title-head">
+                    <h1>ねこ税務署 お小遣い帳の査察</h1>
+                    <p class="title-sub">裏帳簿のトリックをソート・絶対参照・ヒストグラム・箱ひげ図・標準偏差で完全摘発せよ！</p>
+                </div>
+
+                <div class="duo-intro">
+                    <div class="char-bubble">
+                        <img class="char-avatar" src="./avatar_marusa.jpg" alt="マルサ査察官ねこ">
+                        <div>
+                            <div class="char-name">🕵️ マルサ査察官ねこ（定時退勤希望）</div>
+                            <p class="char-line">17時までにタヌキチ商事の脱税トリックを統計で全部暴いて、熱い緑茶を飲んで帰るニャ…</p>
+                        </div>
+                    </div>
+                    <div class="char-bubble boss">
+                        <img class="char-avatar" src="./avatar_tanuki.jpg" alt="成金タヌキ社長 ポン太">
+                        <div>
+                            <div class="char-name">💰 成金タヌキ社長 ポン太（タヌキチ商事）</div>
+                            <p class="char-line">ガハハ！数式ズレ・外れ値の平均マジック・売上200万打ち切りで裏金など見抜けんわい！</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="phase-map-grid">
+                    <div class="phase-map-item"><span>🔍</span>査察①<br>ソート＆絶対参照</div>
+                    <div class="phase-map-item"><span>📊</span>査察②<br>代表値＆ヒスト</div>
+                    <div class="phase-map-item"><span>📦</span>査察③<br>箱ひげ図＆対応</div>
+                    <div class="phase-map-item"><span>📐</span>査察④<br>分散＆標準偏差</div>
+                    <div class="phase-map-item"><span>🎓</span>査察⑤<br>昇進試験8問</div>
+                </div>
+
+                <div class="btn-row">
+                    <button type="button" id="btn-start-game" class="btn-primary pulse-cta">🕵️ 特別査察を開始する（査察①へ）</button>
+                    <button type="button" id="btn-title-tora" class="btn-secondary">📘 先に虎の巻を見る</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 査察①：ソート・抽出 ＆ 絶対参照（$B$7）追徴ラボ ========== -->
+        <section id="screen-audit1" class="screen">
+            <div class="ledger-card">
+                <div class="phase-head">
+                    <span class="phase-tag">AUDIT 01</span>
+                    <h2 class="phase-title">裏帳簿のソート・抽出 ＆ 絶対参照で消費税追徴</h2>
+                    <span class="phase-sub-badge" id="a1-sub-badge">STEP 1/2：抽出＆降順ソート</span>
+                </div>
+
+                <div class="talk-strip" id="a1-talk">
+                    <img id="a1-avatar" src="./avatar_marusa.jpg" alt="マルサ査察官ねこ">
+                    <div>
+                        <div class="talk-meta" id="a1-speaker">🕵️ マルサ査察官ねこ</div>
+                        <p class="talk-text" id="a1-line">通常の食費や文具に紛れた<strong>「裏取引」3件</strong>を、抽出（フィルタ）と金額の降順ソートであぶり出すニャ！</p>
+                    </div>
+                </div>
+
+                <!-- STEP 1-A：抽出＆降順ソート -->
+                <div id="a1-stepA-area">
+                    <div class="two-col">
+                        <div class="panel-box">
+                            <div style="font-size:0.82rem; font-weight:900;">🔍 抽出フィルタ（条件に合う行だけ絞り込み）</div>
+                            <div class="toggle-group" id="a1-filter-group">
+                                <button type="button" class="seg-btn active" data-filter="all">すべて表示 (6件)</button>
+                                <button type="button" class="seg-btn" data-filter="裏取引">🚨 裏取引のみ</button>
+                                <button type="button" class="seg-btn" data-filter="通常経費">通常経費のみ</button>
+                            </div>
+                        </div>
+                        <div class="panel-box">
+                            <div style="font-size:0.82rem; font-weight:900;">↕️ 並べ替え（ソート：件数は変えず順番整理）</div>
+                            <div class="toggle-group" id="a1-sort-group">
+                                <button type="button" class="seg-btn active" data-sort="date">📅 日付昇順</button>
+                                <button type="button" class="seg-btn" data-sort="priceDesc">💰 金額降順 (大→小)</button>
+                                <button type="button" class="seg-btn" data-sort="priceAsc">🪙 金額昇順 (小→大)</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-wrap" style="margin-top:10px;">
+                        <table class="audit-table">
+                            <thead>
+                                <tr><th>日付</th><th>取引項目</th><th>カテゴリ</th><th>金額（円）</th></tr>
+                            </thead>
+                            <tbody id="a1-ledger-tbody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="mission-box" id="a1-status-bar">
+                        🎯 <strong>任務A：</strong>「🚨 裏取引のみ」に抽出し、さらに「💰 金額降順（大きい順）」へ並べ替えて押収せよ！（現在：6件表示中）
+                    </div>
+                    <div class="btn-row">
+                        <button type="button" id="btn-a1-seize" class="btn-primary" disabled>🚨 裏取引3件（計 283,000円）を押収してSTEP 2へ！</button>
+                    </div>
+                </div>
+
+                <!-- STEP 1-B：絶対参照（$B$7 / B$7）ライブ追徴 -->
+                <div id="a1-stepB-area" style="display:none;">
+                    <div class="mission-box">
+                        🔐 <strong>任務B（絶対参照）：</strong>セル <code>C2</code> の数式を下の <code>C3・C4</code> にコピーしたら、税率セル <code>B7 (10%)</code> が <code>B8・B9</code> へズレて消費税が <strong>0円</strong> に！正しい数式を選んで <strong>消えた9,500円</strong> を追徴せよ！
+                    </div>
+
+                    <div class="toggle-group" id="a1-formula-group">
+                        <button type="button" class="seg-btn active" data-mode="rel"><code>=B2*B7</code>（相対参照）</button>
+                        <button type="button" class="seg-btn" data-mode="bad"><code>=&#36;B&#36;2*B7</code>（売上固定）</button>
+                        <button type="button" class="seg-btn" data-mode="abs"><code>=B2*&#36;B&#36;7</code>（絶対参照）</button>
+                        <button type="button" class="seg-btn" data-mode="mix"><code>=B2*B&#36;7</code>（複合参照）</button>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="audit-table">
+                            <thead>
+                                <tr><th>行</th><th>A列：期間</th><th>B列：売上・税率</th><th>C列：消費税額</th><th>コピー後の数式</th></tr>
+                            </thead>
+                            <tbody id="a1-tax-tbody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="btn-row">
+                        <button type="button" id="btn-a1-collect" class="btn-emerald" disabled>💴 追徴税額 9,500円を確定する！</button>
+                    </div>
+                    <div class="feedback-box" id="a1-feedback"></div>
+                    <div class="btn-row" id="a1-next-row" style="display:none;">
+                        <button type="button" id="btn-to-audit2" class="btn-primary pulse-cta">📊 査察②（代表値＆ヒストグラム）へ →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 査察②：代表値（平均・中央・最頻値）＆ ヒストグラムの偏り ========== -->
+        <section id="screen-audit2" class="screen">
+            <div class="ledger-card">
+                <div class="phase-head">
+                    <span class="phase-tag">AUDIT 02</span>
+                    <h2 class="phase-title">代表値（平均・中央・最頻値）＆ ヒストグラムの偏り</h2>
+                    <span class="phase-sub-badge" id="a2-sub-badge">2026年 共通テスト本試験 p.6 対応</span>
+                </div>
+
+                <div class="talk-strip boss" id="a2-talk">
+                    <img id="a2-avatar" src="./avatar_tanuki.jpg" alt="成金タヌキ社長">
+                    <div>
+                        <div class="talk-meta" id="a2-speaker">💰 成金タヌキ社長 ポン太</div>
+                        <p class="talk-text" id="a2-line">ガハハ！わしの会社の<strong>平均月給は47万円超え</strong>の超ホワイト企業じゃ！怪しいことなど何もないわい！</p>
+                    </div>
+                </div>
+
+                <div class="two-col">
+                    <div class="canvas-frame">
+                        <canvas id="canvas-a2-hist" width="520" height="320"></canvas>
+                        <div class="canvas-caption">社員10名（18〜28万円）＋ポン太社長1名の月給分布（赤線＝平均 ／ 緑線＝中央値 ／ 青＝最頻値）</div>
+                    </div>
+
+                    <div class="panel-box">
+                        <div class="slider-box">
+                            <div class="slider-head">
+                                <span>💰 ポン太社長（11人目）の月給を動かす</span>
+                                <strong id="a2-boss-val" style="color:var(--hanko);">20万円</strong>
+                            </div>
+                            <input type="range" id="slider-boss-pay" min="20" max="300" step="10" value="20">
+                            <div style="display:flex; justify-content:space-between; font-size:0.72rem; font-weight:800; color:var(--muted);">
+                                <span>20万円（平社員並み）</span><span>160万円</span><span>300万円（超外れ値！）</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-trio">
+                            <div class="stat-tile accent-red">
+                                <small>平均値（合計÷11）</small>
+                                <strong id="a2-mean-val">22.2万</strong>
+                            </div>
+                            <div class="stat-tile accent-green">
+                                <small>中央値（6番目）</small>
+                                <strong id="a2-med-val">22.0万</strong>
+                            </div>
+                            <div class="stat-tile accent-blue">
+                                <small>最頻値（最多）</small>
+                                <strong id="a2-mode-val">20.0万</strong>
+                            </div>
+                        </div>
+
+                        <div class="mission-box" id="a2-mission-hint">
+                            🎚️ <strong>実験：</strong>上のスライダーでポン太社長の月給を <strong>250万円以上</strong> まで引き上げて、「平均値だけが引っ張られる現場」を暴け！
+                        </div>
+
+                        <div id="a2-quiz-wrap" style="display:none;">
+                            <div class="mission-box" id="a2-quiz-prompt">読み込み中...</div>
+                            <div class="choice-grid single-col" id="a2-quiz-opts"></div>
+                        </div>
+
+                        <div class="feedback-box" id="a2-feedback"></div>
+                        <div class="btn-row" id="a2-next-row" style="display:none;">
+                            <button type="button" id="btn-to-audit3" class="btn-primary pulse-cta">📦 査察③（箱ひげ図＆ヒスト対応）へ →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 査察③：箱ひげ図・四分位数 ＆ ヒストグラム対応鑑定 ========== -->
+        <section id="screen-audit3" class="screen">
+            <div class="ledger-card">
+                <div class="phase-head">
+                    <span class="phase-tag">AUDIT 03</span>
+                    <h2 class="phase-title">箱ひげ図（Q1・Q2・Q3・外れ値）＆ ヒストグラム対応</h2>
+                    <span class="phase-sub-badge" id="a3-sub-badge">STEP 1/2：四分位数＆外れ値検挙</span>
+                </div>
+
+                <div class="talk-strip" id="a3-talk">
+                    <img id="a3-avatar" src="./avatar_marusa.jpg" alt="マルサ査察官ねこ">
+                    <div>
+                        <div class="talk-meta" id="a3-speaker">🕵️ マルサ査察官ねこ</div>
+                        <p class="talk-text" id="a3-line">月間またたび経費の箱ひげ図をスキャンするニャ！四分位範囲（Q3 − Q1）を確認し、右端の外れ値（15,000円）を検挙するニャ！</p>
+                    </div>
+                </div>
+
+                <!-- STEP 3-A：箱ひげ図スキャン＆外れ値検挙 -->
+                <div id="a3-stepA-area">
+                    <div class="canvas-frame" style="margin-bottom:10px;">
+                        <canvas id="canvas-a3-box" width="840" height="190"></canvas>
+                        <div class="canvas-caption">月間またたび経費の箱ひげ図（単位：円） — 赤い外れ値点（● 15,000円）はクリックでも検挙可能！</div>
+                    </div>
+
+                    <div class="btn-row" style="margin-top:0; margin-bottom:10px;">
+                        <button type="button" id="btn-a3-scan" class="btn-emerald pulse-cta">🔍 四分位数（Q1・Q2・Q3）と中央50%を強調</button>
+                        <button type="button" id="btn-a3-arrest" class="btn-primary" disabled>🚨 右端の外れ値（15,000円）を裏金検挙！</button>
+                    </div>
+
+                    <div id="a3-q1-wrap" style="display:none;">
+                        <div class="mission-box">
+                            📝 <strong>鑑定Q1：</strong>この箱ひげ図（Q1=1,500円、Q2=2,500円、Q3=3,500円）の<strong>四分位範囲（Q3 − Q1）</strong>と、<strong>箱の中に収まるデータの割合</strong>の正しい組み合わせは？
+                        </div>
+                        <div class="choice-grid single-col" id="a3-q1-opts"></div>
+                    </div>
+                </div>
+
+                <!-- STEP 3-B：ヒストグラム ⇔ 箱ひげ図 マッチング鑑定 -->
+                <div id="a3-stepB-area" style="display:none;">
+                    <div class="mission-box">
+                        🎯 <strong>STEP 2/2（共通テスト鉄板！ヒストグラム ⇔ 箱ひげ図の対応）：</strong>下の「左側に山が寄り、右側に長い裾が伸びるヒストグラム」に正しく対応する箱ひげ図（A・B・C）を1つ選べ！（※ <code>×</code> 印は平均値）
+                    </div>
+
+                    <div class="canvas-frame" style="max-width:620px; margin:0 auto 10px;">
+                        <canvas id="canvas-a3-hist" width="580" height="200"></canvas>
+                    </div>
+
+                    <div class="match-grid" id="a3-match-grid">
+                        <button type="button" class="match-card-btn" data-choice="A">
+                            <div>候補 A（左右対称）</div>
+                            <canvas id="canvas-a3-optA" width="240" height="90"></canvas>
+                        </button>
+                        <button type="button" class="match-card-btn" data-choice="B">
+                            <div>候補 B（箱が左寄り・右ひげ長）</div>
+                            <canvas id="canvas-a3-optB" width="240" height="90"></canvas>
+                        </button>
+                        <button type="button" class="match-card-btn" data-choice="C">
+                            <div>候補 C（箱が右寄り・左ひげ長）</div>
+                            <canvas id="canvas-a3-optC" width="240" height="90"></canvas>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="feedback-box" id="a3-feedback"></div>
+                <div class="btn-row" id="a3-next-row" style="display:none;">
+                    <button type="button" id="btn-to-audit4" class="btn-primary pulse-cta">📐 査察④（分散・標準偏差＆打ち切り解除）へ →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 査察④：偏差・分散・標準偏差 リアルタイム変動ラボ ========== -->
+        <section id="screen-audit4" class="screen">
+            <div class="ledger-card">
+                <div class="phase-head">
+                    <span class="phase-tag">AUDIT 04</span>
+                    <h2 class="phase-title">偏差・分散・標準偏差ラボ（＋上限打ち切り解除）</h2>
+                    <span class="phase-sub-badge" id="a4-sub-badge">STEP 1/2：2乗面積と√標準偏差</span>
+                </div>
+
+                <div class="talk-strip" id="a4-talk">
+                    <img id="a4-avatar" src="./avatar_marusa.jpg" alt="マルサ査察官ねこ">
+                    <div>
+                        <div class="talk-meta" id="a4-speaker">🕵️ マルサ査察官ねこ</div>
+                        <p class="talk-text" id="a4-line">「偏差をそのまま足したら0だから異常なし！」とポン太が言い張るニャ。スライダーでばらつきを広げて、分散と標準偏差を体感するニャ！</p>
+                    </div>
+                </div>
+
+                <!-- STEP 4-A：ばらつきスライダー＆偏差の2乗面積ブロック -->
+                <div id="a4-stepA-area" class="two-col">
+                    <div class="canvas-frame">
+                        <canvas id="canvas-a4-sd" width="520" height="310"></canvas>
+                        <div class="canvas-caption">平均100万円からのズレ（偏差）を1辺とする正方形＝「偏差の2乗」！面積の平均が分散！</div>
+                    </div>
+
+                    <div class="panel-box">
+                        <div class="slider-box">
+                            <div class="slider-head">
+                                <span>📐 5日間の売上の「ばらつき幅 d」を広げる</span>
+                                <strong id="a4-d-val">10万円</strong>
+                            </div>
+                            <input type="range" id="slider-sd-spread" min="0" max="40" step="2" value="10">
+                        </div>
+
+                        <div class="stat-trio">
+                            <div class="stat-tile">
+                                <small>偏差の単純合計</small>
+                                <strong id="a4-sum-dev">0.0</strong>
+                            </div>
+                            <div class="stat-tile accent-red">
+                                <small>分散（2乗の平均）</small>
+                                <strong id="a4-var-val">50.0</strong>
+                            </div>
+                            <div class="stat-tile accent-green">
+                                <small>標準偏差（√分散）</small>
+                                <strong id="a4-sd-val">7.1万</strong>
+                            </div>
+                        </div>
+
+                        <div class="mission-box" id="a4-hintA">
+                            🎚️ <strong>実験：</strong>スライダーを <strong>30万円以上</strong> まで広げて、「偏差の合計は常に 0 なのに、分散と標準偏差が大きく伸びる」ことを確認しよう！
+                        </div>
+
+                        <div id="a4-q1-wrap" style="display:none;">
+                            <div style="font-size:0.86rem; font-weight:900; margin-bottom:6px;">📝 確認Q1：偏差を2乗して「分散」を求め、さらに正の平方根（√）をとって「標準偏差」にする理由は？</div>
+                            <div class="choice-grid single-col" id="a4-q1-opts"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 4-B：2025プレ模試 p.37 型「上限200万円打ち切り解除実験」 -->
+                <div id="a4-stepB-area" style="display:none;">
+                    <div class="two-col">
+                        <div class="canvas-frame">
+                            <canvas id="canvas-a4-cap" width="520" height="270"></canvas>
+                            <div class="canvas-caption">日別売上データ（10日間）：右端の「200万円上限」の隠蔽を解除すると分布はどう広がる？</div>
+                        </div>
+
+                        <div class="panel-box">
+                            <div class="mission-box">
+                                🔓 <strong>STEP 2/2（2025プレ模試 p.37 型）：</strong>ポン太は200万円を超えた3日間も、すべて「200万円」で打ち切り記録していた！下のボタンで隠蔽を解除し、標準偏差の変化を確かめよ！
+                            </div>
+                            <button type="button" id="btn-a4-uncap" class="btn-primary pulse-cta" style="width:100%; margin-bottom:10px;">
+                                🔓 上限200万円の隠蔽を解除する！（真の売上を暴く）
+                            </button>
+
+                            <div class="stat-trio">
+                                <div class="stat-tile">
+                                    <small>記録モード</small>
+                                    <strong id="a4-cap-mode" style="font-size:0.86rem;">200万打ち切り</strong>
+                                </div>
+                                <div class="stat-tile accent-blue">
+                                    <small>平均売上</small>
+                                    <strong id="a4-cap-mean">166.0万</strong>
+                                </div>
+                                <div class="stat-tile accent-red">
+                                    <small>標準偏差</small>
+                                    <strong id="a4-cap-sd">29.1万</strong>
+                                </div>
+                            </div>
+
+                            <div id="a4-q2-wrap" style="display:none; margin-top:10px;">
+                                <div style="font-size:0.86rem; font-weight:900; margin-bottom:6px;">📝 最終立証Q2：上限200万円の打ち切り（売り切れ制限など）がなくなり、200万円超の実態が記録された場合、標準偏差はどうなる？</div>
+                                <div class="choice-grid single-col" id="a4-q2-opts"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feedback-box" id="a4-feedback"></div>
+                <div class="btn-row" id="a4-next-row" style="display:none;">
+                    <button type="button" id="btn-to-audit5" class="btn-primary pulse-cta">🎓 査察⑤（共通テスト特捜長官 昇進試験8問）へ →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 査察⑤：共通テスト実戦・特捜長官 昇進試験（全8問＋誤答のみ再特訓） ========== -->
+        <section id="screen-audit5" class="screen">
+            <div class="ledger-card">
+                <div class="phase-head">
+                    <span class="phase-tag">FINAL EXAM</span>
+                    <h2 class="phase-title">共通テスト実戦・ねこ税務特捜長官 昇進試験</h2>
+                    <span class="phase-sub-badge" id="a5-mode-badge">全8問・通常試験</span>
+                </div>
+
+                <div class="exam-progress-bar">
+                    <span id="exam-progress-text">第 1 問 / 全 8 問</span>
+                    <span id="exam-score-text">今回正解：0 / 8</span>
+                </div>
+
+                <div id="exam-question-area" class="exam-q-card">
+                    <span class="exam-tag" id="exam-q-tag">ソート・抽出</span>
+                    <p class="exam-q-text" id="exam-q-text">問題文を読み込み中...</p>
+                    <div class="choice-grid single-col" id="exam-q-opts"></div>
+                    <div class="feedback-box" id="exam-q-feedback"></div>
+                    <div class="btn-row" id="exam-next-row" style="display:none;">
+                        <button type="button" id="btn-exam-next" class="btn-primary">次の問題へ →</button>
+                    </div>
+                </div>
+
+                <div id="exam-summary-area" class="exam-summary-box" style="display:none;">
+                    <div style="font-size:2rem;" id="exam-summary-icon">🏆</div>
+                    <h3 style="margin:6px 0;" id="exam-summary-title">昇進試験 完了！</h3>
+                    <p style="margin:6px 0 14px; font-weight:700;" id="exam-summary-desc"></p>
+                    <div class="btn-row" id="exam-summary-btns"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== クリア画面（摘発報告書 ＆ 現行あいことば維持） ========== -->
+        <section id="screen-clear" class="screen">
+            <div class="ledger-card">
+                <div class="clear-banner-wrap">
+                    <img src="./clear_tax.jpg" alt="税務査察 摘発完了！">
+                </div>
+
+                <div class="title-head">
+                    <h1 id="clear-rank-title">🏆 全裏帳簿を完全摘発！伝説のねこ税務特捜長官</h1>
+                    <p class="title-sub">ポン太社長の脱税トリックをすべて統計で立証！熱い緑茶を飲んで定時退勤するニャ…</p>
+                </div>
+
+                <!-- 摘発結果報告書 -->
+                <div class="report-sheet">
+                    <div class="report-hanko">ねこ税務署<br>摘発完了</div>
+                    <h3 style="margin:0 0 10px; font-size:0.98rem;">📄 特別査察・摘発結果報告書</h3>
+                    <div class="table-wrap">
+                        <table class="audit-table">
+                            <tbody>
+                                <tr><th style="width:42%;">押収した裏取引（査察①）</th><td>3件（120,000円 / 95,000円 / 68,000円 ＝ 計 283,000円）</td></tr>
+                                <tr><th>絶対参照による追徴消費税</th><td>6月期 4,500円 ＋ 7月期 5,000円 ＝ 計 9,500円</td></tr>
+                                <tr><th>暴いた統計トリック</th><td>外れ値平均偽装・箱ひげ外れ値15,000円・上限200万打ち切り</td></tr>
+                                <tr><th>特捜長官 昇進試験（全8問）</th><td id="clear-exam-status">全8問コンプリート！</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Google Classroom 提出用あいことば（現行そのまま維持） -->
+                <div class="passcode-card">
+                    <div class="passcode-head">📋 Google Classroomの解答欄に以下の「あいことば」を貼り付けて提出してください。</div>
+                    <div class="passcode-row">
+                        <span class="passcode-val" id="keyword-val">またたび密輸の裏帳簿をフィルタリングされたねこ</span>
+                        <button type="button" id="btn-copy-keyword" class="btn-gold">📋 合言葉をコピー</button>
+                    </div>
+                    <div class="passcode-toast" id="keyword-toast"></div>
+                </div>
+
+                <div class="btn-row">
+                    <button type="button" id="btn-clear-tora" class="btn-secondary">📘 虎の巻で復習する</button>
+                    <button type="button" id="btn-replay-all" class="btn-emerald">🔁 査察①からもう一周する</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 特大朱肉スタンプ演出 -->
+    <div id="hanko-overlay" class="hanko-overlay" aria-hidden="true">
+        <div class="hanko-big-seal">
+            <span>ねこ税務署</span>
+            <strong id="hanko-label">摘発完了</strong>
+            <span>特別査察班</span>
+        </div>
+    </div>
+
+    <!-- フッター（魔王魂BGMクレジット厳守） -->
+    <footer class="app-footer">BGM: 魔王魂</footer>
+
+    <script src="./lego-audio.js"></script>
+    <script src="./lego-ui.js"></script>
+    <script src="./main.js"></script>
+</body>
+</html>
