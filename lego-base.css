@@ -127,15 +127,15 @@
     min-height: 1.2em;
 }
 
-/* 汎用モーダル（虎の巻 / 共通テスト実戦演習） */
+/* 汎用モーダル（虎の巻 / 共通テスト実戦演習 — ワイド＆見開き最適化 v3.1） */
 .lego-modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(4, 9, 20, 0.82);
+    background: rgba(4, 9, 20, 0.86);
     display: none;
     align-items: center;
     justify-content: center;
-    padding: 16px;
+    padding: 10px;
     z-index: 900;
 }
 
@@ -147,13 +147,93 @@
     background: #0D1629;
     border: 2px solid var(--lego-cyan);
     border-radius: 16px;
-    width: 100%;
-    max-width: 780px;
-    max-height: 88vh;
+    width: 96vw;
+    max-width: 1120px;
+    max-height: 94vh;
     display: flex;
     flex-direction: column;
     overflow: hidden;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+}
+
+/* 演習・問題専用：ほぼフル画面ワイドワークスペース */
+.lego-modal-window.lego-modal-wide {
+    width: 97vw;
+    max-width: 1460px;
+    height: 94vh;
+    max-height: 94vh;
+}
+
+.lego-modal-window.lego-modal-wide .lego-modal-header {
+    padding: 12px 22px;
+}
+
+.lego-modal-window.lego-modal-wide .lego-modal-header h3 {
+    font-size: 1.18rem;
+}
+
+.lego-modal-window.lego-modal-wide .lego-modal-body {
+    flex: 1;
+    padding: 16px 22px;
+}
+
+/* 共通テスト実戦演習：PC広画面で2列ワイド配置＋大きめ文字 */
+.lego-exam-grid-body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    align-content: start;
+}
+
+.lego-exam-grid-body .lego-exam-banner {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+}
+
+.lego-exam-grid-body .lego-exam-q {
+    margin-bottom: 0;
+    padding: 16px 18px;
+}
+
+.lego-exam-grid-body .lego-exam-q-title {
+    font-size: 1.04rem;
+    margin-bottom: 8px;
+}
+
+.lego-exam-grid-body .lego-exam-q-text {
+    font-size: 0.98rem;
+    line-height: 1.68;
+    margin-bottom: 12px;
+}
+
+.lego-exam-grid-body .lego-exam-opt {
+    padding: 11px 14px;
+    font-size: 0.94rem;
+    line-height: 1.45;
+}
+
+.lego-exam-grid-body .lego-exam-exp {
+    font-size: 0.9rem;
+    line-height: 1.62;
+}
+
+@media (max-width: 960px) {
+    .lego-modal-backdrop {
+        padding: 4px;
+    }
+    .lego-modal-window,
+    .lego-modal-window.lego-modal-wide {
+        width: 98vw;
+        height: 96vh;
+        max-height: 96vh;
+        border-radius: 12px;
+    }
+    .lego-exam-grid-body {
+        grid-template-columns: 1fr;
+    }
+    .lego-modal-window.lego-modal-wide .lego-modal-body {
+        padding: 12px 12px;
+    }
 }
 
 .lego-modal-header {
@@ -326,4 +406,300 @@
 
 .lego-order-msg.ok { color: var(--lego-green); }
 .lego-order-msg.ng { color: var(--lego-rose); }
+
+/* ============================================================================
+   LEGO UI v3.0 拡張スタイル（上位バッジ / 半透明計算メモ帳 / 9:16カンペ / デジタル免許証）
+   ============================================================================ */
+
+/* 上位あいことばバッジ案内 */
+.lego-passcode-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.lego-pbadge-chip {
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #0F1A33;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    color: #94A3B8;
+}
+
+.lego-pbadge-chip.earned {
+    background: rgba(250, 204, 21, 0.2);
+    border-color: #FACC15;
+    color: #FEF08A;
+    box-shadow: 0 0 8px rgba(250, 204, 21, 0.3);
+}
+
+/* ④ 半透明 計算メモ帳（スクラッチパッド） */
+.lego-scratch-panel {
+    position: fixed;
+    right: 14px;
+    bottom: 14px;
+    width: min(420px, calc(100vw - 24px));
+    background: rgba(7, 13, 28, 0.84);
+    backdrop-filter: blur(5px);
+    border: 2px solid var(--lego-cyan);
+    border-radius: 14px;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.72), 0 0 18px rgba(0, 240, 255, 0.28);
+    z-index: 960;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.lego-scratch-panel.active {
+    display: flex;
+}
+
+.lego-scratch-panel.solid {
+    background: rgba(7, 13, 28, 0.97);
+}
+
+.lego-scratch-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 11px;
+    background: rgba(15, 25, 52, 0.92);
+    border-bottom: 1px solid rgba(0, 240, 255, 0.35);
+    font-size: 0.8rem;
+    font-weight: 900;
+    color: var(--lego-cyan);
+}
+
+.lego-scratch-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 10px;
+    background: rgba(10, 17, 36, 0.75);
+    border-bottom: 1px dashed rgba(148, 163, 184, 0.28);
+}
+
+.lego-pen-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+    padding: 0;
+}
+
+.lego-pen-dot.active {
+    border-color: #FFFFFF;
+    box-shadow: 0 0 0 2px var(--lego-cyan);
+}
+
+.lego-sc-btn {
+    background: #172549;
+    color: #E2E8F0;
+    border: 1px solid rgba(0, 240, 255, 0.4);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.lego-sc-btn:hover {
+    background: rgba(0, 240, 255, 0.2);
+}
+
+.lego-bit-helper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    padding: 6px 10px;
+    background: rgba(16, 26, 56, 0.85);
+    border-bottom: 1px solid rgba(163, 230, 53, 0.25);
+    font-size: 0.72rem;
+    font-family: var(--lego-font-mono);
+}
+
+.lego-bit-toggles {
+    display: flex;
+    gap: 4px;
+}
+
+.lego-bit-key {
+    background: #0B1226;
+    color: #94A3B8;
+    border: 1px solid #334155;
+    border-radius: 5px;
+    padding: 3px 7px;
+    font-family: var(--lego-font-mono);
+    font-size: 0.74rem;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.lego-bit-key.on {
+    background: #A3E635;
+    color: #070D19;
+    border-color: #A3E635;
+}
+
+.lego-scratch-canvas {
+    width: 100%;
+    height: 220px;
+    display: block;
+    cursor: crosshair;
+    touch-action: none;
+    background: transparent;
+}
+
+/* ⑥ デジタル認定免許証カード */
+.lego-license-card {
+    max-width: 640px;
+    margin: 14px auto;
+    background: linear-gradient(135deg, #0D1633 0%, #1C1040 52%, #0B253B 100%);
+    border: 2.5px solid #FACC15;
+    border-radius: 16px;
+    padding: 14px 16px;
+    text-align: left;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 18px rgba(250, 204, 21, 0.28);
+    position: relative;
+    overflow: hidden;
+}
+
+.lego-license-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1.5px solid rgba(250, 204, 21, 0.45);
+    padding-bottom: 7px;
+    margin-bottom: 10px;
+}
+
+.lego-license-brand {
+    font-size: 0.82rem;
+    font-weight: 900;
+    color: #FEF08A;
+    letter-spacing: 0.04em;
+}
+
+.lego-license-rank {
+    background: linear-gradient(135deg, #FACC15, #F97316);
+    color: #090514;
+    font-family: var(--lego-font-mono);
+    font-size: 0.78rem;
+    font-weight: 900;
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+
+.lego-license-grid {
+    display: grid;
+    grid-template-columns: 104px 1fr;
+    gap: 12px;
+    align-items: center;
+}
+
+@media (max-width: 560px) {
+    .lego-license-grid {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+    }
+}
+
+.lego-license-photo {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    border-radius: 12px;
+    border: 2px solid var(--lego-cyan);
+    overflow: hidden;
+    background: #070B18;
+    flex-shrink: 0;
+}
+
+.lego-license-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.lego-license-acc {
+    position: absolute;
+    top: 2px;
+    right: 4px;
+    font-size: 1.5rem;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.85));
+    pointer-events: none;
+}
+
+.lego-license-epithet {
+    font-size: 1.04rem;
+    font-weight: 900;
+    color: #FFFFFF;
+    margin-bottom: 4px;
+}
+
+.lego-license-meta {
+    font-size: 0.78rem;
+    color: #CBD5E1;
+    line-height: 1.6;
+}
+
+.lego-license-meta strong {
+    color: var(--lego-cyan);
+}
+
+.lego-license-ach-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 8px;
+}
+
+.lego-ach-pill {
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(0, 240, 255, 0.14);
+    border: 1px solid rgba(0, 240, 255, 0.45);
+    color: #CFFAFE;
+}
+
+.lego-license-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(148, 163, 184, 0.3);
+}
+
+/* ③ 9:16 スマホ用カンペ画像プレビューモーダル */
+.lego-cram-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.lego-cram-preview {
+    width: min(245px, 100%);
+    height: auto;
+    border-radius: 14px;
+    border: 2px solid var(--lego-cyan);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    display: block;
+}
+
 
