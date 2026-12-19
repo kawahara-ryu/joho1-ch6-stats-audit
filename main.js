@@ -1474,6 +1474,98 @@
         renderExamQ();
     }
 
+    function buildExamVisual(qIdx) {
+        if (qIdx === 0) {
+            return `<svg viewBox="0 0 540 100" role="img" aria-label="ソートとフィルタ比較図">
+                <rect x="14" y="12" width="246" height="76" rx="8" fill="#1E293B" stroke="#38BDF8" stroke-width="1.6"/>
+                <text x="137" y="31" font-size="11.5" font-weight="900" fill="#7DD3FC" text-anchor="middle">並べ替え（ソート）</text>
+                <rect x="44" y="40" width="186" height="10" fill="#38BDF8" rx="2"/><rect x="44" y="54" width="140" height="10" fill="#22C55E" rx="2"/><rect x="44" y="68" width="90" height="10" fill="#FACC15" rx="2"/>
+                <rect x="280" y="12" width="246" height="76" rx="8" fill="#1E293B" stroke="#F472B6" stroke-width="1.6"/>
+                <text x="403" y="31" font-size="11.5" font-weight="900" fill="#F9A8D4" text-anchor="middle">抽出（フィルタ）</text>
+                <rect x="310" y="40" width="186" height="10" fill="#F472B6" rx="2"/><rect x="310" y="54" width="186" height="10" fill="#334155" opacity="0.35" rx="2"/><rect x="310" y="68" width="186" height="10" fill="#F472B6" rx="2"/>
+            </svg>`;
+        }
+        if (qIdx === 1) {
+            return `<svg viewBox="0 0 540 104" role="img" aria-label="スプレッドシート絶対参照とコピー図">
+                <rect x="14" y="14" width="320" height="76" rx="6" fill="#0F172A" stroke="#64748B" stroke-width="1.5"/>
+                <text x="64" y="34" font-size="10.5" font-weight="800" fill="#94A3B8" text-anchor="middle">B列(売上)</text>
+                <text x="204" y="34" font-size="10.5" font-weight="800" fill="#FDE68A" text-anchor="middle">C列(消費税式)</text>
+                <text x="64" y="54" font-size="10.5" fill="#E2E8F0" text-anchor="middle">B2</text><text x="204" y="54" font-size="10.5" fill="#7DD3FC" text-anchor="middle">= B2 * [B7を固定]</text>
+                <text x="64" y="72" font-size="10.5" fill="#E2E8F0" text-anchor="middle">B3</text><text x="204" y="72" font-size="10.5" fill="#86EFAC" text-anchor="middle">↓ コピーしてもB7のまま</text>
+                <rect x="356" y="24" width="170" height="56" rx="8" fill="#713F12" stroke="#FACC15" stroke-width="2"/>
+                <text x="441" y="47" font-size="11.5" font-weight="900" fill="#FEF08A" text-anchor="middle">税率セル B7</text>
+                <text x="441" y="65" font-size="10" fill="#FDE68A" text-anchor="middle">行も列も固定する記号は？</text>
+            </svg>`;
+        }
+        if (qIdx === 2) {
+            return `<svg viewBox="0 0 540 94" role="img" aria-label="外れ値300万円を含む月給ドットプロット図">
+                <text x="14" y="18" font-size="11" font-weight="900" fill="#BAE6FD">11人の月給ドットプロット（単位：万円）</text>
+                <line x1="24" y1="62" x2="516" y2="62" stroke="#64748B" stroke-width="2"/>
+                <circle cx="52" cy="52" r="5" fill="#22D3EE"/><circle cx="62" cy="52" r="5" fill="#22D3EE"/><circle cx="62" cy="40" r="5" fill="#22D3EE"/><circle cx="62" cy="28" r="5" fill="#22D3EE"/>
+                <circle cx="72" cy="52" r="5" fill="#22D3EE"/><circle cx="72" cy="40" r="5" fill="#22D3EE"/><circle cx="82" cy="52" r="5" fill="#22D3EE"/><circle cx="82" cy="40" r="5" fill="#22D3EE"/>
+                <circle cx="92" cy="52" r="5" fill="#22D3EE"/><circle cx="102" cy="52" r="5" fill="#22D3EE"/>
+                <circle cx="484" cy="52" r="7" fill="#EF4444" stroke="#FEF08A" stroke-width="1.5"/>
+                <text x="72" y="79" font-size="10" fill="#7DD3FC" text-anchor="middle">18〜28万円に10人</text>
+                <text x="484" y="79" font-size="10" font-weight="900" fill="#FCA5A5" text-anchor="middle">外れ値 300</text>
+            </svg>`;
+        }
+        if (qIdx === 3) {
+            return `<svg viewBox="0 0 540 100" role="img" aria-label="偏りの強い生年ヒストグラム">
+                <text x="14" y="18" font-size="11" font-weight="900" fill="#BAE6FD">利用者の生年ヒストグラム（特定年代に大きな山）</text>
+                <line x1="30" y1="80" x2="510" y2="80" stroke="#64748B" stroke-width="1.5"/>
+                <rect x="60" y="70" width="38" height="10" fill="#38BDF8"/><rect x="108" y="64" width="38" height="16" fill="#38BDF8"/>
+                <rect x="156" y="54" width="38" height="26" fill="#38BDF8"/><rect x="204" y="24" width="38" height="56" fill="#FACC15"/>
+                <rect x="252" y="42" width="38" height="38" fill="#38BDF8"/><rect x="300" y="60" width="38" height="20" fill="#38BDF8"/>
+                <rect x="348" y="68" width="38" height="12" fill="#38BDF8"/><rect x="396" y="72" width="38" height="8" fill="#38BDF8"/>
+                <text x="223" y="94" font-size="10" font-weight="900" fill="#FEF08A" text-anchor="middle">最多の年代</text>
+            </svg>`;
+        }
+        if (qIdx === 4) {
+            return `<svg viewBox="0 0 540 100" role="img" aria-label="箱ひげ図と四分位範囲IQR">
+                <line x1="30" y1="74" x2="510" y2="74" stroke="#64748B" stroke-width="1.5"/>
+                <line x1="56" y1="46" x2="120" y2="46" stroke="#38BDF8" stroke-width="2.5"/><line x1="56" y1="36" x2="56" y2="56" stroke="#38BDF8" stroke-width="2.5"/>
+                <rect x="120" y="28" width="130" height="36" fill="#1E3A8A" stroke="#FACC15" stroke-width="2.2"/>
+                <line x1="185" y1="28" x2="185" y2="64" stroke="#F472B6" stroke-width="3"/>
+                <line x1="250" y1="46" x2="345" y2="46" stroke="#38BDF8" stroke-width="2.5"/><line x1="345" y1="36" x2="345" y2="56" stroke="#38BDF8" stroke-width="2.5"/>
+                <circle cx="484" cy="46" r="5" fill="#EF4444"/>
+                <text x="56" y="88" font-size="9.5" fill="#CBD5E1" text-anchor="middle">500</text><text x="120" y="88" font-size="9.5" fill="#FEF08A" text-anchor="middle">Q1:1500</text>
+                <text x="185" y="88" font-size="9.5" fill="#F9A8D4" text-anchor="middle">Q2:2500</text><text x="250" y="88" font-size="9.5" fill="#FEF08A" text-anchor="middle">Q3:3500</text>
+                <text x="345" y="88" font-size="9.5" fill="#CBD5E1" text-anchor="middle">5000</text><text x="484" y="88" font-size="9.5" fill="#FCA5A5" text-anchor="middle">外れ値</text>
+                <text x="185" y="20" font-size="10.5" font-weight="900" fill="#FEF08A" text-anchor="middle">IQR（箱の幅）＝ Q3 − Q1 ＝ ？</text>
+            </svg>`;
+        }
+        if (qIdx === 5) {
+            return `<svg viewBox="0 0 540 94" role="img" aria-label="右に裾が長いヒストグラム">
+                <text x="14" y="18" font-size="11" font-weight="900" fill="#BAE6FD">左側に高い山・右側に長い裾が伸びる分布</text>
+                <line x1="30" y1="78" x2="510" y2="78" stroke="#64748B" stroke-width="1.5"/>
+                <rect x="44" y="26" width="44" height="52" fill="#22D3EE"/><rect x="94" y="34" width="44" height="44" fill="#22D3EE"/>
+                <rect x="144" y="48" width="44" height="30" fill="#22D3EE"/><rect x="194" y="60" width="44" height="18" fill="#38BDF8"/>
+                <rect x="244" y="66" width="44" height="12" fill="#38BDF8"/><rect x="294" y="70" width="44" height="8" fill="#FACC15"/>
+                <rect x="344" y="72" width="44" height="6" fill="#FACC15"/><rect x="394" y="74" width="44" height="4" fill="#F472B6"/>
+                <rect x="444" y="75" width="44" height="3" fill="#F472B6"/>
+            </svg>`;
+        }
+        if (qIdx === 6) {
+            return `<svg viewBox="0 0 540 88" role="img" aria-label="偏差から分散と標準偏差を求める4ステップ図">
+                <rect x="10" y="20" width="114" height="48" rx="7" fill="#1E293B" stroke="#38BDF8" stroke-width="1.6"/><text x="67" y="42" font-size="11" font-weight="900" fill="#7DD3FC" text-anchor="middle">① 偏差</text><text x="67" y="58" font-size="9.5" fill="#CBD5E1" text-anchor="middle">値 − 平均</text>
+                <text x="134" y="49" font-size="13" fill="#FACC15" text-anchor="middle">→</text>
+                <rect x="144" y="20" width="114" height="48" rx="7" fill="#1E293B" stroke="#22C55E" stroke-width="1.6"/><text x="201" y="42" font-size="11" font-weight="900" fill="#86EFAC" text-anchor="middle">② 2乗</text><text x="201" y="58" font-size="9.5" fill="#CBD5E1" text-anchor="middle">符号を正に</text>
+                <text x="268" y="49" font-size="13" fill="#FACC15" text-anchor="middle">→</text>
+                <rect x="278" y="20" width="114" height="48" rx="7" fill="#1E293B" stroke="#FACC15" stroke-width="1.6"/><text x="335" y="42" font-size="11" font-weight="900" fill="#FEF08A" text-anchor="middle">③ 平均（？）</text><text x="335" y="58" font-size="9.5" fill="#CBD5E1" text-anchor="middle">単位が2乗</text>
+                <text x="402" y="49" font-size="13" fill="#FACC15" text-anchor="middle">→</text>
+                <rect x="412" y="20" width="116" height="48" rx="7" fill="#1E293B" stroke="#F472B6" stroke-width="1.6"/><text x="470" y="42" font-size="11" font-weight="900" fill="#F9A8D4" text-anchor="middle">④ √（？）</text><text x="470" y="58" font-size="9.5" fill="#CBD5E1" text-anchor="middle">元の単位へ</text>
+            </svg>`;
+        }
+        return `<svg viewBox="0 0 540 94" role="img" aria-label="上限200個打ち切りと解除後の分布比較図">
+            <rect x="14" y="12" width="246" height="70" rx="8" fill="#1E293B" stroke="#EF4444" stroke-width="1.6"/>
+            <text x="137" y="29" font-size="10.5" font-weight="900" fill="#FCA5A5" text-anchor="middle">打ち切りあり（上限200個）</text>
+            <rect x="52" y="52" width="24" height="20" fill="#38BDF8"/><rect x="86" y="44" width="24" height="28" fill="#38BDF8"/><rect x="120" y="40" width="24" height="32" fill="#38BDF8"/><rect x="154" y="34" width="24" height="38" fill="#EF4444"/>
+            <rect x="280" y="12" width="246" height="70" rx="8" fill="#1E293B" stroke="#22C55E" stroke-width="1.6"/>
+            <text x="403" y="29" font-size="10.5" font-weight="900" fill="#86EFAC" text-anchor="middle">上限解除後（200超もそのまま記録）</text>
+            <rect x="310" y="52" width="24" height="20" fill="#38BDF8"/><rect x="344" y="44" width="24" height="28" fill="#38BDF8"/><rect x="378" y="40" width="24" height="32" fill="#38BDF8"/><rect x="412" y="48" width="24" height="24" fill="#22C55E"/><rect x="446" y="56" width="24" height="16" fill="#22C55E"/><rect x="480" y="64" width="24" height="8" fill="#FACC15"/>
+        </svg>`;
+    }
+
     function renderExamQ() {
         const qIdx = exam.queue[exam.pos];
         const q = EXAM_QUESTIONS[qIdx];
@@ -1484,6 +1576,17 @@
         setText('exam-score-text', `今回正解：${exam.correctInRun} / ${exam.queue.length}`);
         setText('exam-q-tag', `Q${qIdx + 1}：${q.tag}`);
         setText('exam-q-text', q.text);
+        const qTextEl = $id('exam-q-text');
+        if (qTextEl && qTextEl.parentNode) {
+            let visEl = document.getElementById('exam-q-visual');
+            if (!visEl) {
+                visEl = document.createElement('div');
+                visEl.id = 'exam-q-visual';
+                visEl.className = 'exam-q-visual';
+                qTextEl.insertAdjacentElement('afterend', visEl);
+            }
+            visEl.innerHTML = buildExamVisual(qIdx);
+        }
         hideFeedback('exam-q-feedback');
 
         const nr = $id('exam-next-row');
